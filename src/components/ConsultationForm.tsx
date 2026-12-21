@@ -11,10 +11,12 @@ import type { Gender } from '../types'
 
 export function ConsultationForm() {
   const dispatch = useAppDispatch()
-  const status = useAppSelector((s) => s.consultation.status)
+  const status = useAppSelector(
+    (s) => (s as { consultation: { status: string } }).consultation.status,
+  )
 
   const [symptoms, setSymptoms] = useState('')
-  const [age, setAge] = useState(0)
+  const [age, setAge] = useState('')
   const [gender, setGender] = useState<Gender>('unknown')
 
   const isLoading = status === 'loading'
@@ -27,7 +29,7 @@ export function ConsultationForm() {
   const handleReset = () => {
     dispatch(reset())
     setSymptoms('')
-    setAge(0)
+    setAge('')
     setGender('unknown')
   }
 
@@ -74,7 +76,7 @@ export function ConsultationForm() {
             min={1}
             max={80}
             value={age}
-            onChange={(e) => setAge(e.target.valueAsNumber)}
+            onChange={(e) => setAge(e.target.value)}
             className="bg-background/50 border-border/60 focus-visible:ring-teal-500/50 focus-visible:border-teal-500/50"
             disabled={isLoading}
           />
