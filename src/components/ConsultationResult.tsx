@@ -120,7 +120,7 @@ export function ConsultationResult() {
                   </span>
                   <LikelihoodBadge likelihood={condition.likelihood} />
                 </div>
-                {condition?.key_symptoms.length > 0 && (
+                {condition?.key_symptoms?.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {condition?.key_symptoms?.map((sym, j) => (
                       <Badge
@@ -172,7 +172,7 @@ export function ConsultationResult() {
       )}
 
       {/* Follow-up Questions */}
-      {result.follow_up_questions.length > 0 && (
+      {result?.follow_up_questions?.length > 0 && (
         <Card className="border-border/50 bg-card/60 backdrop-blur-sm">
           <CardContent className="p-5">
             <SectionTitle icon={HelpCircle} title="Follow-up Questions" accent="bg-blue-500/10" />
