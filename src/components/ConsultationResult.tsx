@@ -97,9 +97,9 @@ export function ConsultationResult() {
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground font-body leading-relaxed italic">
-            "{result.symptom_summary}"
+            "{result?.symptom_summary}"
           </p>
-          <UrgencyBanner level={result.urgency_level} />
+          <UrgencyBanner level={result?.urgency_level} />
         </CardContent>
       </Card>
 
@@ -108,7 +108,7 @@ export function ConsultationResult() {
         <CardContent className="p-5">
           <SectionTitle icon={Activity} title="Possible Conditions" />
           <div className="space-y-3">
-            {result.possible_conditions.map((condition, i) => (
+            {result?.possible_conditions?.map((condition, i) => (
               <div
                 key={i}
                 className="rounded-lg border border-border/40 bg-background/40 p-3 space-y-2"
@@ -120,9 +120,9 @@ export function ConsultationResult() {
                   </span>
                   <LikelihoodBadge likelihood={condition.likelihood} />
                 </div>
-                {condition.key_symptoms.length > 0 && (
+                {condition?.key_symptoms.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
-                    {condition.key_symptoms.map((sym, j) => (
+                    {condition?.key_symptoms?.map((sym, j) => (
                       <Badge
                         key={j}
                         variant="outline"
@@ -144,7 +144,7 @@ export function ConsultationResult() {
         <CardContent className="p-5">
           <SectionTitle icon={Lightbulb} title="Recommended Actions" accent="bg-amber-500/10" />
           <ul className="space-y-2">
-            {result.recommended_actions.map((action, i) => (
+            {result?.recommended_actions?.map((action, i) => (
               <li key={i} className="flex items-start gap-2">
                 <ChevronRight className="w-3.5 h-3.5 text-teal-400 shrink-0 mt-0.5" />
                 <span className="text-sm text-foreground/80 font-body leading-relaxed">{action}</span>
@@ -160,7 +160,7 @@ export function ConsultationResult() {
           <CardContent className="p-5">
             <SectionTitle icon={ShieldAlert} title="Warning Signs" accent="bg-red-500/10" />
             <ul className="space-y-2">
-              {result.urgent_symptoms.map((sym, i) => (
+              {result?.urgent_symptoms?.map((sym, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="text-red-400 shrink-0 text-xs mt-1">●</span>
                   <span className="text-sm text-foreground/80 font-body leading-relaxed">{sym}</span>
@@ -177,7 +177,7 @@ export function ConsultationResult() {
           <CardContent className="p-5">
             <SectionTitle icon={HelpCircle} title="Follow-up Questions" accent="bg-blue-500/10" />
             <ul className="space-y-2">
-              {result.follow_up_questions.map((q, i) => (
+              {result?.follow_up_questions?.map((q, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="text-blue-400 font-mono text-xs shrink-0 mt-0.5">Q{i + 1}</span>
                   <span className="text-sm text-foreground/80 font-body leading-relaxed">{q}</span>
@@ -193,7 +193,7 @@ export function ConsultationResult() {
       <div className="flex items-start gap-2">
         <ClipboardList className="w-3.5 h-3.5 text-muted-foreground/50 shrink-0 mt-0.5" />
         <p className="text-xs text-muted-foreground/60 font-body leading-relaxed italic">
-          {result.disclaimer}
+          {result?.disclaimer}
         </p>
       </div>
     </div>
