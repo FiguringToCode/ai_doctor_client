@@ -155,7 +155,7 @@ export function ConsultationResult() {
       </Card>
 
       {/* Urgent Symptoms */}
-      {result.urgent_symptoms.length > 0 && (
+      {result?.urgent_symptoms?.length > 0 && (
         <Card className="border-red-500/30 bg-red-500/5">
           <CardContent className="p-5">
             <SectionTitle icon={ShieldAlert} title="Warning Signs" accent="bg-red-500/10" />
