@@ -44,17 +44,17 @@ export function UrgencyBanner({ level }: { level: UrgencyLevel }) {
   const config = urgencyConfig[level]
   const Icon = config?.icon
   return (
-    <div className={cn('flex items-center gap-3 rounded-xl border px-4 py-3', config.bg)}>
-      <Icon className={cn('w-5 h-5 shrink-0', config.text)} />
+    <div className={cn('flex items-center gap-3 rounded-xl border px-4 py-3', config?.bg)}>
+      <Icon className={cn('w-5 h-5 shrink-0', config?.text)} />
       <div>
-        <p className={cn('text-sm font-semibold font-body', config.text)}>{config.label}</p>
+        <p className={cn('text-sm font-semibold font-body', config?.text)}>{config?.label}</p>
         {level === 'emergency' && (
           <p className="text-xs text-red-400/70 font-body mt-0.5">
             Seek immediate emergency medical attention
           </p>
         )}
       </div>
-      <Badge variant={config.variant} className="ml-auto capitalize">
+      <Badge variant={config?.variant} className="ml-auto capitalize">
         {level}
       </Badge>
     </div>
