@@ -42,7 +42,7 @@ const likelihoodConfig = {
 
 export function UrgencyBanner({ level }: { level: UrgencyLevel }) {
   const config = urgencyConfig[level]
-  const Icon = config.icon
+  const Icon = config?.icon
   return (
     <div className={cn('flex items-center gap-3 rounded-xl border px-4 py-3', config.bg)}>
       <Icon className={cn('w-5 h-5 shrink-0', config.text)} />
